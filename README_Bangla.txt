@@ -1,138 +1,326 @@
-HOSPITAL SYSTEM BD (HSBD) - GROUP PROJECT
-========================================
+# 🏥 Hospital System BD (HSBD)
 
-ONE PROJECT, THREE SEPARATE MEMBER MODULES
-------------------------------------------
-main.c: Shared data structures, common utilities, database operations and the
-        ONE program main().
-Member1/member1.c + Member1/member1.h:
-        Admin Login, Hospital Login, Blood Donor / Blood Bank.
-Member2/member2.c + Member2/member2.h:
-        Patient Login, Doctor Login, AI Health Assistant.
-Member3/member3.c + Member3/member3.h:
-        Emergency Help, Find Best Hospital, Search Blood Bank / Donor.
+### A C-Based Hospital Management & AI Health Assistance System
 
-There is exactly ONE main() function in main.c. The three member modules are
-kept in separate folders and compiled as separate source files by Code::Blocks.
-Each module includes its own header and ../common.h. Do not #include a .c file.
+Hospital System BD (HSBD) is a group-based C programming project developed to provide an integrated hospital management experience. It combines hospital services, patient and doctor management, blood bank services, emergency assistance, hospital discovery, and AI-powered health information.
 
-BUILD / RUN (Code::Blocks / Windows MinGW GCC)
-------------------------------------------------
-Open HSBD_CodeBlocks.cbp in Code::Blocks, choose Build > Rebuild, then press F9.
-Alternative: double-click run.bat, or run:
-  gcc -std=c99 -Wall -Wextra -Wpedantic main.c Member1/member1.c Member2/member2.c Member3/member3.c -lm -o HSBD.exe
-  HSBD.exe
+---
 
-FRESH DEMO DATA / RESET
------------------------
-On first run this build resets legacy .dat data because the data-version marker
-is absent/outdated, then creates fresh sample data. It creates:
-  20 hospitals, 20 doctors, 20 blood donors, 20 blood banks, 20 patients.
-  Existing records are preserved when compatible; missing demo records are added
-  without deleting existing entries. All generated records are labelled as demo.
-  12 districts: Dhaka, Gazipur, Narayanganj, Narsingdi, Manikganj,
-  Munshiganj, Tangail, Mymensingh, Cumilla, Chattogram, Sylhet, Rajshahi.
+## 📌 Project Overview
 
-DEMO LOGIN DETAILS
-------------------
-ADMIN (only admin credentials requested):
-  Admin ID:       HSBD-ADMIN
-  Password:       HSBD@2026
+Hospital System BD is designed to connect different healthcare-related services through a single console-based application.
 
-For testing the other login-protected modules:
-  Hospital IDs:   1 through 20; Password: Hosp@2026
-  Doctor IDs:     HSBD-DOC-001 through HSBD-DOC-020; Password: Doc@2026
-  Blood bank IDs: 1 through 20; Password: Bank@2026
-  Patient demo accounts: phone 01830000001 through 01830000020; PIN 2468
+The project is developed using the C programming language and follows a modular structure where three team members independently develop different modules.
 
-Patients can also register a new account. Passwords/PINs are stored as MD5
-hashes for the course requirement. MD5 is not suitable for production systems.
+It also includes an AI Health Assistant powered by a locally running language model through `llama.cpp`.
 
-DATA FILES
-----------
-The program stores records in .dat files in the current project directory.
-The uploaded legacy database had an older hospitals.dat record size and could not
-be read safely by this source version. The original uploaded .dat files are kept
-unchanged in legacy_data_backup/. The runnable project includes a fresh compatible
-sample database. Do not copy legacy_data_backup files over the active .dat files.
+## ✨ Key Features
 
-AI HEALTH ASSISTANT (AI-ONLY: QWEN2.5)
----------------------------------------
-This project contains one local AI model option: Qwen2.5-3B-Instruct GGUF.
-The assistant accepts health-related questions in English and generates answers
-locally through llama.cpp. It does not use fixed or rule-based health answers.
+### 🔐 1. Admin & Hospital Management
+- Admin Login
+- Hospital Login
+- Hospital Information Management
+- Blood Donor Management
+- Blood Bank Management
 
-Place the downloaded Qwen2.5 quantized GGUF file in:
-  HSBD_Project/AI_TinyLlama/models/
+### 🧑‍⚕️ 2. Patient & Doctor Management
+- Patient Registration and Login
+- Doctor Login
+- Patient Information Management
+- Doctor Information Management
+- AI Health Assistant
 
-Use the Q4_K_M file, for example:
-  qwen2.5-3b-instruct-q4_k_m.gguf
+### 🚨 3. Emergency & Hospital Search
+- Emergency Assistance
+- Find the Best Hospital
+- District-Based Hospital Search
+- Location-Based Hospital Search
+- Search Blood Banks
+- Search Blood Donors
 
-The folder name AI_TinyLlama is retained so existing project paths remain
-unchanged; it now hosts the Qwen2.5 model. The supplied Windows CPU x64
-llama.cpp runtime (llama-cli.exe and its DLL dependencies) is included in this
-folder. Keep the EXE and all DLL files together in AI_TinyLlama/.
-Move the old TinyLlama GGUF out of models so the program detects only Qwen.
+### 🤖 4. AI Health Assistant
+- Local AI Model Integration
+- Health-Related Question Answering
+- English Language Support
+- AI-Generated Educational Health Information
+- Local Inference Through llama.cpp
 
-The assistant provides general educational information, not a diagnosis or
-prescription. It must not prescribe medicines or doses or recommend
-prescription-only medicines. For emergencies, seek urgent medical care and
-call Bangladesh 999. Verified HSBD doctors may be shown when the model returns
-a specialty label. Local model output can be inaccurate; consult a qualified
-health professional for medical decisions.
+**Note:** The AI assistant provides general educational information and does not replace professional medical advice or diagnosis.
 
-NOTES
------
-All hospitals, clinicians, donors, phone numbers and bed counts are fictional
-demo data. Do not use these contacts for real emergencies or clinical care.
-Emergency: call Bangladesh's official emergency service (999).
+---
 
-FULL FUNCTION TEST
-------------------
-To rebuild and run the automated input-driven acceptance tests, open a terminal
-in this folder and run:
-  python run_full_acceptance_tests.py
-The current acceptance suite runs 60 scripted flows, including Back navigation
-checks and two district-locality regression tests. Operation results pause on
-screen before the relevant submenu is redrawn; returning to the main menu does
-not require an extra Enter press.
+## 🛠️ Technologies Used
 
+| Technology | Purpose |
+|---|---|
+| C Programming | Core Application |
+| Code::Blocks | Development Environment |
+| GCC / MinGW | Compilation |
+| File Handling | Data Storage |
+| Structures | Data Management |
+| Modular Programming | Project Organization |
+| llama.cpp | Local AI Integration |
+| GGUF | AI Model Format |
 
-BUILD / MODULE NOTE (updated):
-- main.c contains the only main() function.
-- Member1/member1.c, Member2/member2.c and Member3/member3.c are compiled as separate source files.
-- common.h contains shared structures, constants, global declarations and shared function declarations.
-- Open HSBD_CodeBlocks.cbp in Code::Blocks, then Build > Clean, Build > Rebuild, and press F9.
-- Do not add #include of any .c file; include only the matching .h / common.h headers.
+---
 
+## 🏗️ Project Architecture
 
-AI update: AI Health Guidelines is AI-only and has separate Llama 3 and TinyLlama
-model options. The Windows runner captures the model response through a pipe rather
-than fixed output/log files, avoiding the earlier fixed-file sharing violation.
-No rule-based or free-health-guideline fallback is present.
+The project follows a modular architecture with three separate member modules.
 
+```text
+Hospital-System-BD/
+│
+├── main.c
+├── common.h
+├── HSBD_CodeBlocks.cbp
+│
+├── Member1/
+│   ├── member1.c
+│   └── member1.h
+│
+├── Member2/
+│   ├── member2.c
+│   └── member2.h
+│
+├── Member3/
+│   ├── member3.c
+│   └── member3.h
+│
+├── AI_TinyLlama/
+│   ├── llama-cli.exe
+│   └── models/
+│
+├── legacy_data_backup/
+│
+├── run.bat
+└── README.md
+```
 
-হাসপাতাল খোঁজার লোকেশন নিয়ম:
-- নির্বাচিত জেলার হাসপাতাল দেখাবে।
-- নির্বাচিত অবস্থান থেকে ৬০ কিমির মধ্যে থাকা অন্য জেলার হাসপাতালও দেখাবে।
-- ৬০ কিমির বাইরে অন্য জেলার হাসপাতাল লোকাল সার্চে দেখাবে না।
-- প্রয়োজনীয় ICU/CCU/Oxygen/বিশেষজ্ঞ না থাকলে fallback তালিকায় সেটিকে মিল আছে বলে দেখাবে না; ফোনে availability নিশ্চিত করতে বলা হবে।
-- Referral-এ আগে পরের স্তরের উপযুক্ত হাসপাতাল, না পেলে একই জেলা/৬০ কিমির মধ্যে উপযুক্ত Medical College Hospital খোঁজা হবে।
+### Module Distribution
 
-নোট: এই প্রজেক্টের demo database-এ সীমিত কিছু জেলার sample hospital আছে। কোনো জেলায় data না থাকলে সঠিকভাবে “No hospital data found” দেখাবে; অন্য দূরের জেলার হাসপাতালকে স্থানীয় বলে দেখাবে না।
+| Module | Responsibilities |
+|---|---|
+| Main Module | Shared Data Structures, Utilities, Database Operations |
+| Member 1 | Admin, Hospital, Blood Donor & Blood Bank |
+| Member 2 | Patient, Doctor & AI Health Assistant |
+| Member 3 | Emergency, Hospital Finder & Blood Search |
 
-BACK NAVIGATION
----------------
-Use 0 at each displayed menu/selection prompt to return to the previous menu.
-Nested navigation: emergency district/coordinate Back returns to the location-method
-menu, then 0 there returns to emergency-type selection. Hospital-finder district or
-coordinate Back returns to the location-method menu, then 0 there returns to
-specialization selection. Blood-search district Back returns to blood-group selection.
-Donor registration district Back returns to blood-group selection; mobile Back returns
-to district selection. Booking slot Back returns to doctor list, then doctor-list Back
-returns to specialization selection.
-For data fields where 0 is a valid value (for example bed counts or age), 0 keeps
-its normal data meaning; those fields are not treated as navigation commands.
-Hospital finder and referral selection lists now number Any as option 1 so that
-0 can consistently mean Back. The hospital specialization toggle picker uses 0 to
-cancel/back and 9 to finish the selection.
+**Architecture:** The application contains exactly one `main()` function in `main.c`. All member modules are compiled as separate source files.
+
+---
+
+## 🤖 AI Integration
+
+The project integrates a locally running AI Health Assistant using `llama.cpp`.
+
+Main capabilities:
+- Local model inference.
+- Health-related question answering.
+- AI-generated responses.
+- No fixed or rule-based health answer fallback.
+
+The project uses the `AI_TinyLlama` directory for its existing AI runtime and model paths.
+
+**Important:** Download and place the compatible GGUF model in the configured models directory before using the AI feature.
+
+---
+
+## ⚙️ Installation & Setup
+
+### Requirements
+- Windows Operating System
+- Code::Blocks IDE
+- MinGW GCC Compiler
+- Python (for automated acceptance tests)
+- Compatible GGUF AI Model (for AI features)
+
+### Step 1: Clone Repository
+
+```bash
+git clone https://github.com/SamiCSs-alt/Hospital-System-BD
+```
+
+### Step 2: Open Project
+
+Open:
+
+```text
+HSBD_CodeBlocks.cbp
+```
+
+using Code::Blocks.
+
+### Step 3: Build Project
+
+Go to:
+
+```text
+Build → Clean
+Build → Rebuild
+```
+
+### Step 4: Run Application
+
+Press:
+
+```text
+F9
+```
+
+Alternatively, run:
+
+```bash
+run.bat
+```
+
+### Alternative GCC Compilation
+
+```bash
+gcc -std=c99 -Wall -Wextra -Wpedantic main.c Member1/member1.c Member2/member2.c Member3/member3.c -lm -o HSBD.exe
+```
+
+Run:
+
+```bash
+HSBD.exe
+```
+
+---
+
+## 🔑 Demo Login Credentials
+
+### Admin Account
+
+| Field | Credential |
+|---|---|
+| Admin ID | HSBD-ADMIN |
+| Password | HSBD@2026 |
+
+### Hospital Account
+
+| Field | Credential |
+|---|---|
+| Hospital IDs | 1–20 |
+| Password | Hosp@2026 |
+
+### Doctor Account
+
+| Field | Credential |
+|---|---|
+| Doctor IDs | HSBD-DOC-001 to HSBD-DOC-020 |
+| Password | Doc@2026 |
+
+### Blood Bank Account
+
+| Field | Credential |
+|---|---|
+| Blood Bank IDs | 1–20 |
+| Password | Bank@2026 |
+
+### Patient Account
+
+| Field | Credential |
+|---|---|
+| Phone | 01830000001–01830000020 |
+| PIN | 2468 |
+
+**Security Notice:** These are demonstration credentials. The project uses MD5 hashing for course requirements; MD5 is not suitable for production authentication.
+
+---
+
+## 🗄️ Database & Sample Data
+
+The project uses file-based data storage through `.dat` files.
+
+The demo database includes:
+
+- 20 Hospitals
+- 20 Doctors
+- 20 Blood Donors
+- 20 Blood Banks
+- 20 Patients
+
+Sample hospital data covers multiple districts in Bangladesh.
+
+All generated records are fictional demonstration data.
+
+---
+
+## 🧪 Testing
+
+The project includes an automated acceptance testing system.
+
+Run:
+
+```bash
+python run_full_acceptance_tests.py
+```
+
+The acceptance suite contains 60 scripted flows, including navigation and district-locality regression tests.
+
+---
+
+## 🗺️ Hospital Search Logic
+
+The hospital search system includes:
+
+- Selected-district hospital search.
+- Nearby hospital search within 60 km.
+- Location-based hospital discovery.
+- Specialization-based hospital filtering.
+- Referral hospital selection.
+
+If suitable hospital data is unavailable, the system reports that no matching hospital data was found.
+
+---
+
+## 👥 Team Contributions
+
+This is a collaborative group project developed through three independent member modules.
+
+| Team Module | Contribution |
+|---|---|
+| Member 1 | Admin, Hospital & Blood Bank Management |
+| Member 2 | Patient, Doctor & AI Health Assistant |
+| Member 3 | Emergency & Hospital Search |
+
+---
+
+## ⚠️ Disclaimer
+
+This project is developed for educational purposes.
+
+- All hospital and patient records are fictional demo data.
+- AI-generated health information may be inaccurate.
+- The system does not provide professional diagnosis or prescriptions.
+- Do not use demonstration contact information for real emergencies.
+- For emergencies in Bangladesh, contact the official emergency service at **999**.
+
+---
+
+## 🎯 Project Goals
+
+- Apply structured programming concepts in C.
+- Develop a modular and maintainable application.
+- Implement file-based database operations.
+- Integrate local AI capabilities.
+- Build practical problem-solving skills through teamwork.
+
+---
+
+## ⭐ Support
+
+If you find this project interesting, consider giving the repository a ⭐ Star on GitHub.
+
+Your feedback and suggestions are welcome!
+
+---
+
+**Developed as a Group Project**
+
+**Project Name:** Hospital System BD (HSBD)
+
+**Language:** C Programming
+
+**Development Environment:** Code::Blocks
